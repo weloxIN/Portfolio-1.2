@@ -1,0 +1,23 @@
+- name: Order #2
+  hosts: servers
+  tasks:
+    - name: Install python3-pip
+      apt:
+        name: python3-pip
+        state: present
+    - name: Install Git
+      apt:
+        name: git
+        state: present
+    - name: Install Curl
+      apt:
+        name: curl
+        state: present
+    - name: Create Folder
+      file:
+        path: /home/vboxuser/app
+        state: directory
+    - name: Create File
+      copy:
+        content: "Server ready for deploy"
+        dest: /home/vboxuser/app/deploy.txt
